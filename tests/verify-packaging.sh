@@ -125,6 +125,7 @@ if [ "${1:-}" = "--post-build" ]; then
     '/export/share/applications/com.cisco.PacketTracer.desktop' \
     '/export/share/mime/packages/com.cisco.PacketTracer.xml' \
     '/export/share/icons/hicolor/48x48/apps/com.cisco.PacketTracer.png' \
+    '/export/share/icons/hicolor/128x128/apps/com.cisco.PacketTracer.png' \
     '/export/share/icons/hicolor/48x48/mimetypes/com.cisco.PacketTracer.application-x-pkt.png' \
     '/export/share/icons/hicolor/48x48/mimetypes/com.cisco.PacketTracer.application-x-pka.png' \
     '/export/share/icons/hicolor/48x48/mimetypes/com.cisco.PacketTracer.application-x-pkz.png' \
