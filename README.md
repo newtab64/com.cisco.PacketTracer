@@ -96,3 +96,11 @@ flatpak run --share=network com.cisco.PacketTracer
 2. Update `.deb` filename in `com.cisco.PacketTracer.yml`.
 3. Update version number in `com.cisco.PacketTracer.desktop` and `README.md` (if major version changes to 10, update `PT9HOME` in `packettracer.sh` and `tests/verify-packaging.sh`).
 4. Rebuild `PacketTracer.flatpak` and run `flatpak install --user -y PacketTracer.flatpak`. Existing saves stay intact.
+
+---
+
+## Disclaimer & License
+
+- Unofficial community packaging scripts, not affiliated with or endorsed by Cisco Systems, Inc.
+- Cisco Packet Tracer is proprietary software owned by Cisco. No Cisco binaries or assets are included in this repository. Users must download the `.deb` installer directly from Cisco Networking Academy under Cisco's EULA.
+- Build scripts in this repository are released under the [MIT License](LICENSE).
