@@ -78,7 +78,13 @@ flatpak run com.cisco.PacketTracer
 Saved `.pkt` / `.pka` files live here on host:
 
 ```text
-~/.var/app/com.cisco.PacketTracer/data/
+~/.var/app/com.cisco.PacketTracer/data/home/
+```
+
+Optional host shortcut (keeps sandbox closed while giving 1-click access from your home folder):
+
+```bash
+ln -s ~/.var/app/com.cisco.PacketTracer/data/home ~/PacketTracer
 ```
 
 App runs offline by default (blocks telemetry and login loop).

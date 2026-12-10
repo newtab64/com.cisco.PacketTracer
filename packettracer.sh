@@ -3,7 +3,7 @@ set -euo pipefail
 
 app_root="${PT_APP_ROOT:-/app}"
 if [ -n "${FLATPAK_ID:-}" ] && [ -n "${XDG_DATA_HOME:-}" ]; then
-  export HOME="${XDG_DATA_HOME}"
+  export HOME="${XDG_DATA_HOME}/home"
   mkdir -p "$HOME"
 fi
 

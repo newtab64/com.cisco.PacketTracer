@@ -63,13 +63,10 @@ grep -qx "ARGC=1" <<<"$out" || fail "launcher arg count failed: $out"
 
 # 3b. 0-arg invocation + Flatpak persistent HOME redirection
 out_flatpak=$(PT_APP_ROOT="$tmpdir" FLATPAK_ID="com.cisco.PacketTracer" XDG_DATA_HOME="$tmpdir/xdg-data" bash packettracer.sh)
-grep -qx "HOME=$tmpdir/xdg-data" <<<"$out_flatpak" || fail "launcher Flatpak HOME persistence failed: $out_flatpak"
-[ -d "$tmpdir/xdg-data" ] || fail "launcher did not ensure persistent XDG_DATA_HOME directory"
+grep -qx "HOME=$tmpdir/xdg-data/home" <<<"$out_flatpak" || fail "launcher Flatpak HOME persistence failed: $out_flatpak"
+[ -d "$tmpdir/xdg-data/home" ] || fail "launcher did not create persistent XDG_DATA_HOME/home directory"
 grep -qx "ARGC=0" <<<"$out_flatpak" || fail "launcher 0-arg count failed: $out_flatpak"
-[ -f README.md ] && {
-  grep -q '\.var/app/com\.cisco\.PacketTracer/data/' README.md || fail "README.md missing data/ save path"
-  ! grep -q 'data/home' README.md || fail "README.md still mentions old data/home path"
-}
+[ -f README.md ] && { grep -q '\.var/app/com\.cisco\.PacketTracer/data/home' README.md || fail "README.md missing data/home save path"; }
 
 # 4. Flatpak manifest structure and hardened permissions check
 [ -f com.cisco.PacketTracer.yml ] || fail "missing com.cisco.PacketTracer.yml"
