@@ -1,0 +1,48 @@
+app-id: com.cisco.PacketTracer
+runtime: org.freedesktop.Platform
+runtime-version: '24.08'
+sdk: org.freedesktop.Sdk
+command: packettracer
+
+finish-args:
+  # Bundled Qt6 only ships platforms/libqxcb.so (X11/XWayland + MIT-SHM IPC)
+  - --socket=x11
+  - --share=ipc
+  # Hardware OpenGL/DRI acceleration enabled; network, audio, D-Bus, and host folders intentionally omitted
+  - --device=dri
+
+modules:
+  - name: packettracer
+    buildsystem: simple
+    build-options:
+      strip: false
+      no-debuginfo: true
+    build-commands:
+      - ar x CiscoPacketTracer_901_Ubuntu_64bit.deb
+      - tar -xf data.tar.*
+      - rm -f CiscoPacketTracer_901_Ubuntu_64bit.deb data.tar.* control.tar.* debian-binary
+      - ./opt/pt/packettracer.AppImage --appimage-extract
+      - rm -rf opt
+      - mkdir -p /app/opt /app/usr
+      - mv squashfs-root/opt/pt /app/opt/pt
+      - mv squashfs-root/usr/lib /app/usr/lib
+      - rm -rf squashfs-root
+      - chmod -R u+rwX,go+rX,go-w,a-s /app/opt/pt /app/usr/lib
+      - install -Dm755 packettracer.sh /app/bin/packettracer
+      - install -Dm644 com.cisco.PacketTracer.desktop /app/share/applications/com.cisco.PacketTracer.desktop
+      - install -Dm644 com.cisco.PacketTracer.xml /app/share/mime/packages/com.cisco.PacketTracer.xml
+      - install -Dm644 /app/opt/pt/art/app.png /app/share/icons/hicolor/48x48/apps/com.cisco.PacketTracer.png
+      - install -Dm644 /app/opt/pt/art/pkt.png /app/share/icons/hicolor/48x48/mimetypes/com.cisco.PacketTracer.application-x-pkt.png
+      - install -Dm644 /app/opt/pt/art/pka.png /app/share/icons/hicolor/48x48/mimetypes/com.cisco.PacketTracer.application-x-pka.png
+      - install -Dm644 /app/opt/pt/art/pkz.png /app/share/icons/hicolor/48x48/mimetypes/com.cisco.PacketTracer.application-x-pkz.png
+      - install -Dm644 /app/opt/pt/art/pka.png /app/share/icons/hicolor/48x48/mimetypes/com.cisco.PacketTracer.application-x-pks.png
+      - install -Dm644 /app/opt/pt/art/pksz.png /app/share/icons/hicolor/48x48/mimetypes/com.cisco.PacketTracer.application-x-pksz.png
+    sources:
+      - type: file
+        path: files/CiscoPacketTracer_901_Ubuntu_64bit.deb
+      - type: file
+        path: packettracer.sh
+      - type: file
+        path: com.cisco.PacketTracer.desktop
+      - type: file
+        path: com.cisco.PacketTracer.xml
