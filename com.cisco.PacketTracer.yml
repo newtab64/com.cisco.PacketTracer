@@ -30,6 +30,7 @@ modules:
       - chmod -R u+rwX,go+rX,go-w,a-s /app/opt/pt /app/usr/lib
       - install -Dm755 packettracer.sh /app/bin/packettracer
       - install -Dm644 com.cisco.PacketTracer.desktop /app/share/applications/com.cisco.PacketTracer.desktop
+      - install -Dm644 com.cisco.PacketTracer.metainfo.xml /app/share/metainfo/com.cisco.PacketTracer.metainfo.xml
       - install -Dm644 com.cisco.PacketTracer.xml /app/share/mime/packages/com.cisco.PacketTracer.xml
       - install -Dm644 /app/opt/pt/art/app.png /app/share/icons/hicolor/48x48/apps/com.cisco.PacketTracer.png
       - install -Dm644 /app/opt/pt/art/pkt.png /app/share/icons/hicolor/48x48/mimetypes/com.cisco.PacketTracer.application-x-pkt.png
@@ -44,5 +45,7 @@ modules:
         path: packettracer.sh
       - type: file
         path: com.cisco.PacketTracer.desktop
+      - type: file
+        path: com.cisco.PacketTracer.metainfo.xml
       - type: file
         path: com.cisco.PacketTracer.xml

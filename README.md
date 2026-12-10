@@ -78,7 +78,7 @@ flatpak run com.cisco.PacketTracer
 Saved `.pkt` / `.pka` files live here on host:
 
 ```text
-~/.var/app/com.cisco.PacketTracer/data/home/
+~/.var/app/com.cisco.PacketTracer/data/
 ```
 
 App runs offline by default (blocks telemetry and login loop).
@@ -94,7 +94,7 @@ flatpak run --share=network com.cisco.PacketTracer
 
 1. Put new `.deb` in `files/`.
 2. Update `.deb` filename in `com.cisco.PacketTracer.yml`.
-3. Update version number in `com.cisco.PacketTracer.desktop` and `README.md` (if major version changes to 10, update `PT9HOME` in `packettracer.sh` and `tests/verify-packaging.sh`).
+3. Update version number in `com.cisco.PacketTracer.desktop`, `com.cisco.PacketTracer.metainfo.xml`, and `README.md` (if major version changes to 10, update `PT9HOME` in `packettracer.sh` and `tests/verify-packaging.sh`).
 4. Rebuild `PacketTracer.flatpak` and run `flatpak install --user -y PacketTracer.flatpak`. Existing saves stay intact.
 
 ---

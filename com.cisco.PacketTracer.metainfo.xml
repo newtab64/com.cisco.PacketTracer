@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.cisco.PacketTracer</id>
+  <name>Cisco Packet Tracer</name>
+  <summary>Network simulation and visualization tool</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>LicenseRef-proprietary</project_license>
+  <developer id="com.cisco">
+    <name>Cisco Systems, Inc.</name>
+  </developer>
+  <description>
+    <p>
+      Cisco Packet Tracer is a cross-platform visual simulation tool designed by Cisco Systems that allows users to create network topologies and imitate modern computer networks.
+    </p>
+  </description>
+  <launchable type="desktop-id">com.cisco.PacketTracer.desktop</launchable>
+  <url type="homepage">https://www.netacad.com/</url>
+  <provides>
+    <mediatype>application/x-pkt</mediatype>
+    <mediatype>application/x-pka</mediatype>
+    <mediatype>application/x-pkz</mediatype>
+    <mediatype>application/x-pks</mediatype>
+    <mediatype>application/x-pksz</mediatype>
+  </provides>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="9.0.1" date="2026-07-18"/>
+  </releases>
+</component>
